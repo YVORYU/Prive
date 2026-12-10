@@ -1,0 +1,222 @@
+{
+  "checkpoint_path": "weights-download-vc7a31jc/D_32bits.pth",
+  "config_path": "source/configs/model/D_32bits.yaml",
+  "files": [
+    {
+      "path": "source-download-44kyehr5/source.zip",
+      "role": "asset",
+      "sha256": "4f2910032c2c8e80d1a8d670fb7e50e8e25ebf725bc026b342ca20f0768c4131"
+    },
+    {
+      "path": "source/.gitignore",
+      "role": "source",
+      "sha256": "2089069051fff3d5e93a51ba1169c30b4d0186093f89227ac00aea5744248836"
+    },
+    {
+      "path": "source/LICENSE",
+      "role": "license",
+      "sha256": "a3dfd71d933e39548a5e4fec917309aeaa26cd1ebd94ac7017d9023254e83265"
+    },
+    {
+      "path": "source/README.md",
+      "role": "license",
+      "sha256": "9ee59f0906ddb8769e07f0949fc2d80650ce7cdc497b4f19a89c56ff8143779f"
+    },
+    {
+      "path": "source/configs/model/D_128bits.yaml",
+      "role": "source",
+      "sha256": "3150da4cb46fa8dc2da776f6b88a2637c536b179e4ec522d09af828b232c8a7f"
+    },
+    {
+      "path": "source/configs/model/D_32bits.yaml",
+      "role": "source",
+      "sha256": "7dd6d82d47ee2398881c1fa93642193ef311c22564e882161cf1e5d66e1cb495"
+    },
+    {
+      "path": "source/configs/model/D_64bits.yaml",
+      "role": "source",
+      "sha256": "0d958313ee9609f2118c3ad81eb370fa7788c5fe0a6c87efca9cee9a9c66bc05"
+    },
+    {
+      "path": "source/configs/model/ED_128bits.yaml",
+      "role": "source",
+      "sha256": "66222725bb7ca99e62ffa296ca1692c542f33d472488e6ba5687f5de0d5b9755"
+    },
+    {
+      "path": "source/configs/model/ED_32bits.yaml",
+      "role": "source",
+      "sha256": "b0d2fcacdffc356871b37740f492a1ba7bbe427bf38a990deb5409999a47c6a7"
+    },
+    {
+      "path": "source/configs/model/ED_64bits.yaml",
+      "role": "source",
+      "sha256": "524b04184fcd3e776b2d340ce62c46e9bf7834af258f6663b02513d0ac398947"
+    },
+    {
+      "path": "source/configs/train/finetune_crop&resize.yaml",
+      "role": "source",
+      "sha256": "05df8b112014c8ae197f040ecaa962d972e6e22d6737a9932dde91279d26d953"
+    },
+    {
+      "path": "source/configs/train/finetune_vae.yaml",
+      "role": "source",
+      "sha256": "85b296b5f32be308ebce694a6d9f6101afe28e43da7ce57329a04ccf646e3525"
+    },
+    {
+      "path": "source/configs/train/train.yaml",
+      "role": "source",
+      "sha256": "414db080296b91d7e6144910f0de3b70a87ce5684eb53ecb2653fa4e22c97e08"
+    },
+    {
+      "path": "source/examples/images/00.png",
+      "role": "source",
+      "sha256": "dd3f4e0cde6631c9882e51fcc6cbf5aec9e07e19cfb3a1a6d1ca6dbacec9ddce"
+    },
+    {
+      "path": "source/examples/images/01.png",
+      "role": "source",
+      "sha256": "ee012ac928491a69fed7f5e2dfae46f85f6ccbede7cf3026407acc8f11b5366b"
+    },
+    {
+      "path": "source/examples/images/02.png",
+      "role": "source",
+      "sha256": "4157a8b66db6969b895990a83ddba7fa7575e745c9f196ce286694f1e4aa3f3e"
+    },
+    {
+      "path": "source/examples/masks/00.png",
+      "role": "source",
+      "sha256": "886a7a0ada0865b1a1269b96a01bd7c2dedf28c17c0e16778e902c8658546090"
+    },
+    {
+      "path": "source/examples/masks/01.png",
+      "role": "source",
+      "sha256": "ef9ef4fd1b21309ce5320e049ed8bdf2f2600c489232a43fdb2293acf674ba0b"
+    },
+    {
+      "path": "source/examples/masks/02.png",
+      "role": "source",
+      "sha256": "b48f201642f754813b93a877781db2c1b7988c283568c04a399cd672cc0f4004"
+    },
+    {
+      "path": "source/inference.py",
+      "role": "source",
+      "sha256": "dab2167f194670c0be15cbb8b2ea1d4f4b70d6b56cd943f307a591b9486d07d9"
+    },
+    {
+      "path": "source/models/Mask_Model.py",
+      "role": "source",
+      "sha256": "4d968f833abad16b8d31470ad17bd225f33db6d5296f379da253122ff70451ee"
+    },
+    {
+      "path": "source/models/Network.py",
+      "role": "source",
+      "sha256": "be8704c79756a13ca1373dca4690ff740c703ecddc9315dc72939ada30025c7a"
+    },
+    {
+      "path": "source/models/Noise.py",
+      "role": "source",
+      "sha256": "6089e732545e74ea1c1c89fd6305acffa6a89e51806eae72f826da9c5648e363"
+    },
+    {
+      "path": "source/models/noise_layers/__init__.py",
+      "role": "source",
+      "sha256": "4c0f1c4c3f7afda5be0cab55f6d965b1b3c48ecc5921fc99c4855e0561c5a002"
+    },
+    {
+      "path": "source/models/noise_layers/combined.py",
+      "role": "source",
+      "sha256": "41ca2ef3097709c2b267b893446d97b4c054d928306490d40ed7cb392b0598bc"
+    },
+    {
+      "path": "source/models/noise_layers/geometric.py",
+      "role": "source",
+      "sha256": "09346a6118bd515442a18e96f0e62b122c822e956fc8d799aeeb0a6783e61bca"
+    },
+    {
+      "path": "source/models/noise_layers/jpeg.py",
+      "role": "source",
+      "sha256": "2b5e695823cbe4a17ef4856c3dc6bfec6f5810a1f5f6808e8ba3397f21c80389"
+    },
+    {
+      "path": "source/models/noise_layers/vae.py",
+      "role": "source",
+      "sha256": "3755731c0c52c6ccb29ed968bf258f72a53e01ddbb940a9ae666920d28699247"
+    },
+    {
+      "path": "source/models/noise_layers/valuemetric.py",
+      "role": "source",
+      "sha256": "698cbd1bc2a2d7a599df81ccf69fa9eb7ed4c099db9deca20f953666e6d6ac22"
+    },
+    {
+      "path": "source/train.py",
+      "role": "source",
+      "sha256": "b3f1fb83a375f992a550c4f71e617fde4fce2a475869ba8851dff6793202189d"
+    },
+    {
+      "path": "source/utils/loader.py",
+      "role": "source",
+      "sha256": "8fed56c519755b00d5d69a990b6718d78ff076454b0611f00e2e77eecd2643b8"
+    },
+    {
+      "path": "source/utils/masks.py",
+      "role": "source",
+      "sha256": "d0f79feac21c7efaa9561afd5a19a63bf213dccc33b00eaf0dde6a9aec4e26a2"
+    },
+    {
+      "path": "weights-download-vc7a31jc/.cache/huggingface/.gitignore",
+      "role": "asset",
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    {
+      "path": "weights-download-vc7a31jc/.cache/huggingface/download/D_32bits.pth.metadata",
+      "role": "asset",
+      "sha256": "6c3c1e0922cb89ac524e18495a0a76fda164b169cd8ceb853f1489583d142f13"
+    },
+    {
+      "path": "weights-download-vc7a31jc/.cache/huggingface/download/README.md.metadata",
+      "role": "license",
+      "sha256": "34f5b7cf8e69fe7f404c1248d6f48350a52890bf238ab0d54447f7e0a09c333a"
+    },
+    {
+      "path": "weights-download-vc7a31jc/D_32bits.pth",
+      "role": "asset",
+      "sha256": "8cd30d6f5f8b40506e2b778b214cb74b9ca7172e0ad7fef6f0fee5605fa07079"
+    },
+    {
+      "path": "weights-download-vc7a31jc/README.md",
+      "role": "license",
+      "sha256": "6e3a40600e332a79edd22526d50b4fb442e71a6e99aa5cfe8a6c32eb7b3693e6"
+    }
+  ],
+  "licensing": {
+    "notice": "Preserve and review upstream code/model licenses before use or redistribution.",
+    "restrictions": "MaskMark source MIT; checkpoint-specific terms must be reviewed in the preserved official Hugging Face model card/license files."
+  },
+  "method": "maskmark",
+  "provenance": {
+    "huggingface": {
+      "Runyi-Hu/MaskWM": {
+        "checkpoint": "D_32bits.pth",
+        "files": [
+          "D_32bits.pth",
+          "README.md"
+        ],
+        "license_note": "Code MIT; review preserved model card/notices for checkpoint-specific terms. Do not infer a separate weights license solely from the source license.",
+        "local_dir": "weights-download-vc7a31jc",
+        "repo_id": "Runyi-Hu/MaskWM",
+        "revision": "a4aacf5c9769a25482dc087b39ccd57354c3f030"
+      }
+    },
+    "source": {
+      "archive_path": "source-download-44kyehr5/source.zip",
+      "digest_authentication": "local SHA256 only; no official publisher digest supplied",
+      "sha256": "4f2910032c2c8e80d1a8d670fb7e50e8e25ebf725bc026b342ca20f0768c4131",
+      "size_bytes": 1333006,
+      "url": "https://codeload.github.com/hurunyi/MaskWM/zip/00864624446a57d2cf5d56dab73095ef64c6ade6"
+    }
+  },
+  "schema_version": 1,
+  "source_commit": "00864624446a57d2cf5d56dab73095ef64c6ade6",
+  "source_dir": "source",
+  "variant": "D_32bits"
+}

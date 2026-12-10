@@ -7,6 +7,8 @@
 #   - resize(min_ratio,max_ratio)        ：按比例范围缩放图像
 #   - jpeg                               ：JPEG 压缩噪声
 #   - quant                              ：量化噪声
+#   - jpeg_real(quality_min[,quality_max[,subsampling]])：真实Pillow JPEG + STE
+#   - revision                           ：12信道新训练预设；'>'表示顺序组合
 # 本模块还提供 NoiseArgParser（argparse.Action 子类），用于在 train.py 中作为 --noise 参数的 action，
 # 将原始字符串配置直接存入 namespace，便于序列化与后续 Noiser 解析。
 import argparse  # 命令行参数解析，NoiseArgParser 继承自 argparse.Action
@@ -39,7 +41,7 @@ def parse_crop(crop_command):
     # 返回：Crop 噪声层实例
     # 抛出：ValueError - 格式不匹配时
     # 正则匹配两个数值范围分组（每组为 逗号分隔的两个数值）
-    matches = re.match(r'crop\(\((\d+\.*\d*,\d+\.*\d*)\),\((\d+\.*\d*,\d+\.*\d*)\)\)', crop_command)
+    matches = re.fullmatch(r'crop\(\((\d+\.?\d*,\d+\.?\d*)\),\((\d+\.?\d*,\d+\.?\d*)\)\)', crop_command)
     if matches is None:
         # 格式错误时抛出异常并给出期望格式提示
         raise ValueError(f'Invalid crop command format: {crop_command}. Expected format: crop((hmin,hmax),(wmin,wmax))')
@@ -53,7 +55,7 @@ def parse_cropout(cropout_command):
     # 返回：Cropout 噪声层实例
     # 抛出：ValueError - 格式不匹配时
     # 正则匹配两个数值范围分组
-    matches = re.match(r'cropout\(\((\d+\.*\d*,\d+\.*\d*)\),\((\d+\.*\d*,\d+\.*\d*)\)\)', cropout_command)
+    matches = re.fullmatch(r'cropout\(\((\d+\.?\d*,\d+\.?\d*)\),\((\d+\.?\d*,\d+\.?\d*)\)\)', cropout_command)
     if matches is None:
         # 格式错误时抛出异常
         raise ValueError(f'Invalid cropout command format: {cropout_command}. Expected format: cropout((hmin,hmax),(wmin,wmax))')
@@ -68,7 +70,7 @@ def parse_dropout(dropout_command):
     # 返回：Dropout 噪声层实例
     # 抛出：ValueError - 格式不匹配时
     # 正则匹配单个保留比例范围分组
-    matches = re.match(r'dropout\((\d+\.*\d*,\d+\.*\d*)\)', dropout_command)
+    matches = re.fullmatch(r'dropout\((\d+\.?\d*,\d+\.?\d*)\)', dropout_command)
     if matches is None:
         # 格式错误时抛出异常
         raise ValueError(f'Invalid dropout command format: {dropout_command}. Expected format: dropout(keep_min,keep_max)')
@@ -84,7 +86,7 @@ def parse_resize(resize_command):
     # 返回：Resize 噪声层实例
     # 抛出：ValueError - 格式不匹配时
     # 正则匹配单个缩放比例范围分组
-    matches = re.match(r'resize\((\d+\.*\d*,\d+\.*\d*)\)', resize_command)
+    matches = re.fullmatch(r'resize\((\d+\.?\d*,\d+\.?\d*)\)', resize_command)
     if matches is None:
         # 格式错误时抛出异常
         raise ValueError(f'Invalid resize command format: {resize_command}. Expected format: resize(min_ratio,max_ratio)')
@@ -134,6 +136,8 @@ class NoiseArgParser(argparse.Action):
         #   option_string - 选项字符串（如 '--noise'）
         # 存储原始字符串配置而非已解析的噪声层对象，
         # 这样便于序列化到 config.json，并避免后续 join() 错误
+        if len(values) != 1 or not values[0]:
+            parser.error('--noise requires exactly one quoted configuration string')
         noise_config = values[0]
         # 将噪声配置字符串写入 namespace 的目标属性
         setattr(namespace, self.dest, noise_config)

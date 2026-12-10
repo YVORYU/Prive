@@ -2,7 +2,7 @@
 # 模块职责：定义 PrivSteg 项目的全局配置类 Config。
 # Config 使用类属性集中管理训练、验证、模型构造和损失调度所需的所有配置项，
 # 包括设备选择、图像尺寸、消息长度、批大小、各模型学习率、两阶段训练轮数、
-# 对抗训练参数、损失权重、消息/隐私残差预算、纹理掩码参数、Phase 1 渐进噪声调度、
+# 损失权重、消息/隐私残差预算、纹理掩码参数、Phase 1 渐进噪声调度、
 # CLIP/DINOv2 隐私重定向参数、恢复触发阈值、数据/检查点路径以及噪声层配置等。
 # 此外提供按阶段和轮次动态计算损失权重、隐私 escape margin、Phase 1 哑隐私噪声比例的工具方法。
 # 当 README 与当前实现不一致时，以本文件代码为准。
@@ -27,20 +27,10 @@ class Config:
     lr_encoder = 1e-3
     # 解码器学习率
     lr_decoder = 1e-3
-    # 隐写分析器（判别器）学习率，通常比编/解码器小一个数量级以稳定对抗训练
-    lr_steganalyzer = 1e-4
-
-    # Phase 1（基础+对抗训练）的总轮数
+    # Phase 1（基础消息嵌入与信道鲁棒性训练）的总轮数
     num_epochs_phase1 = 150
     # Phase 2（隐私训练）的总轮数
     num_epochs_phase2 = 100
-
-    # 判别器损失阈值（遗留兼容项，当前主要由 disc_acc_high 门控更新）
-    discriminator_loss_threshold = 0.6
-    # 判别器准确率门控上限：达到该值时暂停判别器更新，避免判别器过强
-    disc_acc_high = 0.70
-    # 判别器 Hinge Loss 的 margin
-    disc_hinge_margin = 1.0
 
     # 像素重建损失权重
     lambda_pixel = 1.0
@@ -70,15 +60,6 @@ class Config:
     texture_mask_strength = 3.0
     # 纹理掩码平滑核大小（平均池化核，用于平滑梯度掩码）
     texture_mask_smooth_kernel = 5
-
-    # Phase 1 对抗损失权重三分段调度：起始（前 1/3）/中间（中 1/3）/末段（后 1/3）
-    # 默认全 0：本场景（检索逃逸 + 溯源水印）不依赖隐写分析对抗；
-    # 判别器失效时 L_adv 只会向残差注入额外高频伪影，需要时可重新调高
-    phase1_adv_start = 0.0
-    phase1_adv_mid = 0.0
-    phase1_adv_end = 0.0
-    # Phase 2 对抗损失权重（恒定）
-    phase2_adv = 0.0
 
     # Phase 1 哑隐私噪声调度：训练到该比例轮次之前不注入噪声。
     # 注意：随机噪声会淹没 msg 信号、阻碍消息通路的冷启动，
@@ -243,7 +224,8 @@ class Config:
     save_interval = 10
 
     # 噪声层配置字符串（'identity' 表示无噪声；可由命令行 --noise 覆盖）
-    # 默认开启 jpeg+resize+quant：溯源水印必须在失真信道上训练才具备实际鲁棒性
+    # 默认随机三选一：JPEG 的可微 DCT 高频截断近似（无质量因子 Q）、
+    # 0.8~1.2 倍图像缩放、傅里叶级数近似舍入量化；'+' 不表示依次叠加。
     noise_config = 'jpeg+resize(0.8,1.2)+quant'
 
     def is_phase2_refine_segment(self, epoch):
@@ -260,20 +242,8 @@ class Config:
         # 参数：
         #   phase: 训练阶段（1 或 2）
         #   epoch: 当前轮次（从 1 开始计数）
-        # 返回：包含 visual/message/adv/privacy/noised/residual_penalty/fft 权重的字典
+        # 返回：包含 visual/message/privacy/noised/residual_penalty/fft 权重的字典
         if phase == 1:
-            # Phase 1：将总轮数三等分，对抗权重按段切换
-            total = self.num_epochs_phase1
-            third = total // 3
-            if epoch <= third:
-                # 前 1/3：对抗权重为起始值（默认 0，先稳定隐写能力）
-                adv = self.phase1_adv_start
-            elif epoch <= 2 * third:
-                # 中 1/3：对抗权重提升到中间值
-                adv = self.phase1_adv_mid
-            else:
-                # 后 1/3：对抗权重提升到末段值
-                adv = self.phase1_adv_end
             # Phase 1 不计算隐私损失（privacy=0），不施加 FFT 惩罚（fft=0）。
             # noised 视觉权重恒为 0：L_visual_noised 会把信道失真（JPEG/resize 伪影）
             # 归咎于编码器残差，与"消息必须活着穿过噪声"的目标直接对抗，
@@ -283,7 +253,6 @@ class Config:
             return {
                 'visual': 10.0,
                 'message': 15.0,
-                'adv': adv,
                 'privacy': 0.0,
                 'noised': 0.0,
                 'residual_penalty': 0.5,
@@ -300,7 +269,6 @@ class Config:
                 return {
                     'visual': self.distill_w_visual,
                     'message': self.distill_w_message,
-                    'adv': 0.0,
                     'privacy': self.distill_w_privacy,
                     'noised': 0.0,
                     'residual_penalty': 0.0,
@@ -317,7 +285,6 @@ class Config:
                 return {
                     'visual': self.phase2_sprint_visual,
                     'message': 0.0,
-                    'adv': 0.0,
                     'privacy': self.phase2_sprint_privacy,
                     'noised': 0.0,
                     'residual_penalty': 0.0,
@@ -349,7 +316,6 @@ class Config:
             return {
                 'visual': 15.0,
                 'message': message,
-                'adv': self.phase2_adv,
                 'privacy': privacy,
                 'noised': 0.0,
                 'residual_penalty': 0.5,

@@ -13,12 +13,13 @@ class Noiser(nn.Module):
     # Noiser 噪声层组合器：将多个噪声层组合，每次 forward 随机选取一个执行
     # 配置和噪声层序列由 noise_layers 参数控制
     # 若 noise_layers 为空，则默认使用 Identity（不施加任何噪声）
-    def __init__(self, noise_layers: list, device):
+    def __init__(self, noise_layers: list, device, preprocess=None):
         # 初始化 Noiser 噪声层组合器
         # 参数:
         #   noise_layers: 已实例化的 nn.Module 噪声层列表
         #   device: 计算设备（用于实例化需要设备的噪声层，如 JpegCompression）
         super(Noiser, self).__init__()
+        self.preprocess = preprocess
         self.noise_layers = nn.ModuleList()  # 使用 ModuleList 以便注册子模块参数
         self._layer_names = []  # 保存每个噪声层的名称，便于日志和调试
 
@@ -39,6 +40,8 @@ class Noiser(nn.Module):
         # 返回:
         #   所选噪声层的输出
         # 随机选取一个噪声层的索引
+        if self.preprocess is not None:
+            encoded_and_cover = self.preprocess(encoded_and_cover)
         idx = np.random.randint(0, len(self.noise_layers))
         # 转为 list：部分噪声层（如 Cropout）会对输入做原地赋值 noised_and_cover[0] = ...，
         # 元组不可变会导致 TypeError，因此统一转为可变 list 传入

@@ -5,32 +5,47 @@
 # Python >= 3.8. The bounds below match the configuration used for the paper.
 # For byte-exact reproducibility, freeze your own working environment instead:
 #     pip freeze > requirements-lock.txt
+#
+# val/requirements.txt repeats the evaluation subset for standalone reviewer
+# setups; this file is the full list for training + evaluation.
 
 # ---- core deep-learning stack ------------------------------------------------
 torch>=2.0.0
 torchvision>=0.15.0
 
-# ---- DINOv2 backbone is loaded through timm ----------------------------------
-timm>=0.9.0
+# ---- backbone loading ---------------------------------------------------------
+# DINOv2 ViT-S/14 is instantiated through timm (paper configuration: 1.0.11).
+timm==1.0.11
 
-# ---- image I/O and numerics --------------------------------------------------
-numpy>=1.21
+# ---- image I/O and numerics ---------------------------------------------------
+numpy>=1.21,<2
 Pillow>=9.0
 
-# ---- visualisation reports (val/*.py; --report-only also needs this) ---------
+# ---- visualisation reports (val/*.py; --report-only also needs this) ----------
 matplotlib>=3.5
 
-# ---- TensorBoard logging -----------------------------------------------------
+# ---- TensorBoard logging ------------------------------------------------------
 # trainer.py uses torch.utils.tensorboard.SummaryWriter, which needs the
 # standalone tensorboard package on top of torch.
 tensorboard>=2.10
 
-# ---- CLIP ViT-B/32 image and text features -----------------------------------
+# ---- CLIP ViT-B/32 image features ---------------------------------------------
 # models/content_recognizer.py does `import clip`. The package is not published
 # on PyPI, so it is installed directly from source.
 clip @ git+https://github.com/openai/CLIP.git
 
-# ---- optional ----------------------------------------------------------------
-# Only needed to reproduce the cross-system comparison against TrustMark
-# (val/external_baseline.py imports it lazily). Uncomment to install.
-# trustmark
+# ---- cross-system reference in the paper evaluation ---------------------------
+# Default evaluation includes TrustMark. --skip-reviewer-suite skips the
+# separate ablation suite but not the main systems.
+trustmark
+
+# ---- native WAM / MaskMark sources and their inference imports ---------------
+omegaconf==2.3.0
+einops==0.8.0
+opencv-python>=4.8,<4.12
+lpips>=0.1.4
+scipy>=1.10
+scikit-image>=0.21
+scikit-learn>=1.3
+pycocotools>=0.2.7
+huggingface-hub>=0.24.6,<1

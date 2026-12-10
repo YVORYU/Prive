@@ -52,14 +52,9 @@ def save_config(config_path, cfg):
         # 训练轮数
         'num_epochs_phase1': cfg.num_epochs_phase1,
         'num_epochs_phase2': cfg.num_epochs_phase2,
-        # 判别器/对抗配置
-        'discriminator_loss_threshold': cfg.discriminator_loss_threshold,
-        'disc_acc_high': cfg.disc_acc_high,
-        'disc_hinge_margin': cfg.disc_hinge_margin,
         # 学习率
         'lr_encoder': cfg.lr_encoder,
         'lr_decoder': cfg.lr_decoder,
-        'lr_steganalyzer': cfg.lr_steganalyzer,
         # 损失权重与残差预算
         'lambda_pixel': cfg.lambda_pixel,
         'lambda_ssim': cfg.lambda_ssim,
@@ -69,11 +64,6 @@ def save_config(config_path, cfg):
         # 纹理掩码参数
         'texture_mask_strength': cfg.texture_mask_strength,
         'texture_mask_smooth_kernel': cfg.texture_mask_smooth_kernel,
-        # Phase 1 对抗权重三分段
-        'phase1_adv_start': cfg.phase1_adv_start,
-        'phase1_adv_mid': cfg.phase1_adv_mid,
-        'phase1_adv_end': cfg.phase1_adv_end,
-        'phase2_adv': cfg.phase2_adv,
         # Phase 1 哑隐私噪声调度
         'phase1_prv_noise_start': cfg.phase1_prv_noise_start,
         'phase1_prv_noise_end': cfg.phase1_prv_noise_end,
@@ -184,11 +174,6 @@ def setup_logger(log_file, cfg, append=False):
             'lambda_fft': cfg.lambda_fft,
             'texture_mask_strength': cfg.texture_mask_strength,
             'texture_mask_smooth_kernel': cfg.texture_mask_smooth_kernel,
-            'disc_acc_high': cfg.disc_acc_high,
-            'phase1_adv_start': cfg.phase1_adv_start,
-            'phase1_adv_mid': cfg.phase1_adv_mid,
-            'phase1_adv_end': cfg.phase1_adv_end,
-            'phase2_adv': cfg.phase2_adv,
             'phase1_prv_noise_start': cfg.phase1_prv_noise_start,
             'phase1_prv_noise_end': cfg.phase1_prv_noise_end,
             'phase1_prv_noise_max_ratio': cfg.phase1_prv_noise_max_ratio,
@@ -233,17 +218,14 @@ def setup_logger(log_file, cfg, append=False):
         f.write("-" * 40 + "\n")
         # 编码器：双残差结构（msg_head + prv_head），通道数 128，残差块数 16
         f.write("  Encoder: Dual-residual (msg_head + prv_head), channels=128, blocks=16\n")
-        # 解码器：CNN，输出经 sigmoid
-        f.write("  Decoder: CNN with sigmoid output\n")
-        # 隐写分析器：CNN，使用 SpectralNorm 稳定对抗训练
-        f.write("  Steganalyzer: CNN with SpectralNorm\n")
+        f.write("  Decoder: CNN with message logits (BCEWithLogits)\n")
         # 内容识别器：冻结的 CLIP
         f.write("  ContentRecognizer: CLIP (frozen)\n")
         f.write("\n")
 
 
 def log_batch_losses(log_file, batch_idx, losses, phase):
-    # 将单个 batch 的各项损失与判别器统计信息追加写入训练日志。
+    # 将单个 batch 的各项损失与消息指标追加写入训练日志。
     # 参数：
     #   log_file - 日志文件路径
     #   batch_idx - 当前 batch 索引
@@ -256,22 +238,6 @@ def log_batch_losses(log_file, batch_idx, losses, phase):
         f.write(f"L_visual={losses['L_visual']:.6f}, ")
         # 消息解码损失（BCEWithLogits）
         f.write(f"L_message={losses['L_message']:.6f}, ")
-        # 生成器对抗损失
-        f.write(f"L_adv={losses['L_adv']:.6f}, ")
-        # 判别器损失（默认 0，键不存在时回退）
-        f.write(f"L_D={losses.get('L_D', 0):.6f}, ")
-        # 判别器准确率
-        f.write(f"D_acc={losses.get('D_acc', 0):.4f}, ")
-        # 判别器是否更新（0/1）
-        f.write(f"D_updated={losses.get('D_updated', 0):.0f}, ")
-        # 判别器对真实载体图的预测概率
-        f.write(f"D_real_prob={losses.get('D_real_prob', 0):.4f}, ")
-        # 判别器对编码图的预测概率
-        f.write(f"D_fake_prob={losses.get('D_fake_prob', 0):.4f}, ")
-        # 判别器对载体图的 BCE 损失
-        f.write(f"discr_cover_bce={losses['discr_cover_bce']:.6f}, ")
-        # 判别器对编码图的 BCE 损失
-        f.write(f"discr_encod_bce={losses['discr_encod_bce']:.6f}, ")
         # 隐私重定向损失
         f.write(f"L_privacy={losses['L_privacy']:.6f}, ")
         # 比特准确率
@@ -353,10 +319,9 @@ def run_training_loop(trainer, train_loader, val_loader, cfg, start_phase, start
 
         # 从起始轮次训练到总轮数
         for epoch in range(phase_start_epoch, num_epochs + 1):
-            # 将编码器、解码器、隐写分析器切换到训练模式
+            # 将编码器、解码器切换到训练模式
             trainer.encoder.train()
             trainer.decoder.train()
-            trainer.steganalyzer.train()
 
             # 调度用相对轮次（本次运行的阶段内进度），而非绝对轮号。
             # 否则从旧 checkpoint（如 phase2 epoch 100）热启动重训 Phase 2 时，
@@ -464,15 +429,15 @@ def run_training_loop(trainer, train_loader, val_loader, cfg, start_phase, start
 def main():
     # CLI 主入口：解析命令行参数并分发到 new 或 continue 子流程。
     # 父解析器，描述程序用途
-    parent_parser = argparse.ArgumentParser(description='Training of GAN Steganography with Privacy Protection')
+    parent_parser = argparse.ArgumentParser(description='Training of Steganography with Privacy Protection')
     # 创建子命令解析器（new / continue）
     subparsers = parent_parser.add_subparsers(dest='command', help='Sub-parser for commands')
 
     # ===== new 子命令：启动新实验 =====
     new_run_parser = subparsers.add_parser('new', help='starts a new run')
-    # 数据集根目录（默认 dataset1，可用 -d 覆盖）
-    new_run_parser.add_argument('--data-dir', '-d', type=str, default='./dataset1',
-                                help='The directory where data is stored (default: ./dataset1).')
+    # 数据集根目录（与 other/config1.json 一致，可用 -d 覆盖）
+    new_run_parser.add_argument('--data-dir', '-d', type=str, default='./dataset',
+                                help='The directory where data is stored (default: ./dataset).')
     # 训练子目录名
     new_run_parser.add_argument('--train-dir', type=str, default='train',
                                 help='Subdirectory name for training data (default: train).')
@@ -507,30 +472,9 @@ def main():
 
     # Phase 1 / Phase 2 总轮数
     new_run_parser.add_argument('--epochs-phase1', type=int, default=config.Config.num_epochs_phase1,
-                                help='Number of epochs for phase 1 (basic+adversarial training).')
+                                help='Number of epochs for phase 1 (message embedding and channel robustness).')
     new_run_parser.add_argument('--epochs-phase2', type=int, default=config.Config.num_epochs_phase2,
                                 help='Number of epochs for phase 2 (privacy training).')
-    # 判别器损失阈值（遗留兼容）
-    new_run_parser.add_argument('--discriminator-loss-threshold', type=float, default=config.Config.discriminator_loss_threshold,
-                                help='Legacy discriminator loss threshold kept for compatibility.')
-    # 判别器准确率门控上限
-    new_run_parser.add_argument('--disc-acc-high', type=float, default=config.Config.disc_acc_high,
-                                help='Pause discriminator updates when discriminator accuracy reaches this value.')
-    # 判别器 Hinge Loss margin
-    new_run_parser.add_argument('--disc-hinge-margin', type=float, default=config.Config.disc_hinge_margin,
-                                help='Margin used by discriminator hinge loss.')
-
-    # Phase 1 对抗权重三分段
-    new_run_parser.add_argument('--phase1-adv-start', type=float, default=config.Config.phase1_adv_start,
-                                help='Phase 1 adversarial weight during the first third.')
-    new_run_parser.add_argument('--phase1-adv-mid', type=float, default=config.Config.phase1_adv_mid,
-                                help='Phase 1 adversarial weight during the second third.')
-    new_run_parser.add_argument('--phase1-adv-end', type=float, default=config.Config.phase1_adv_end,
-                                help='Phase 1 adversarial weight during the final third.')
-    # Phase 2 对抗权重
-    new_run_parser.add_argument('--phase2-adv', type=float, default=config.Config.phase2_adv,
-                                help='Phase 2 adversarial weight.')
-
     # Phase 1 哑隐私噪声调度参数
     new_run_parser.add_argument('--phase1-prv-noise-start', type=float, default=config.Config.phase1_prv_noise_start,
                                 help='Phase 1 fraction before dummy privacy noise starts ramping.')
@@ -548,8 +492,6 @@ def main():
                                 help='Learning rate for encoder')
     new_run_parser.add_argument('--lr-decoder', type=float, default=config.Config.lr_decoder,
                                 help='Learning rate for decoder')
-    new_run_parser.add_argument('--lr-steganalyzer', type=float, default=config.Config.lr_steganalyzer,
-                                help='Learning rate for steganalyzer')
 
     # 损失权重与 IO 配置
     new_run_parser.add_argument('--lambda-pixel', type=float, default=config.Config.lambda_pixel,
@@ -583,6 +525,10 @@ def main():
                                 help='Final CLIP escape margin (escape target sim = 1 - margin).')
     new_run_parser.add_argument('--dino-margin-end', type=float, default=config.Config.dino_escape_margin_end,
                                 help='Final DINO escape margin (DINO target sim = 1 - margin).')
+    # CLIP 重定向目标相似度：hard negative 有向重定向的拉力目标，须低于 clip_max_target_sim (0.90)
+    new_run_parser.add_argument('--clip-redirect-target-sim', type=float,
+                                default=config.Config.clip_redirect_target_sim,
+                                help='CLIP redirect target similarity (must stay below clip_max_target_sim).')
 
     # ===== continue 子命令：从已有实验目录恢复训练 =====
     continue_parser = subparsers.add_parser('continue', help='continue a previous run')
@@ -613,16 +559,9 @@ def main():
         cfg.message_length = args.message
         cfg.image_size = args.size
 
-        # 训练轮数与对抗配置
+        # 训练轮数
         cfg.num_epochs_phase1 = args.epochs_phase1
         cfg.num_epochs_phase2 = args.epochs_phase2
-        cfg.discriminator_loss_threshold = args.discriminator_loss_threshold
-        cfg.disc_acc_high = args.disc_acc_high
-        cfg.disc_hinge_margin = args.disc_hinge_margin
-        cfg.phase1_adv_start = args.phase1_adv_start
-        cfg.phase1_adv_mid = args.phase1_adv_mid
-        cfg.phase1_adv_end = args.phase1_adv_end
-        cfg.phase2_adv = args.phase2_adv
         # Phase 1 哑隐私噪声调度参数
         cfg.phase1_prv_noise_start = args.phase1_prv_noise_start
         cfg.phase1_prv_noise_end = args.phase1_prv_noise_end
@@ -633,7 +572,6 @@ def main():
         # 学习率
         cfg.lr_encoder = args.lr_encoder
         cfg.lr_decoder = args.lr_decoder
-        cfg.lr_steganalyzer = args.lr_steganalyzer
 
         # 损失权重
         cfg.lambda_pixel = args.lambda_pixel
@@ -649,6 +587,8 @@ def main():
         # 逃逸 margin 终值：Sprint/Refine 段直接取该值；教师内环目标同源联动
         cfg.privacy_margin_end = args.privacy_margin_end
         cfg.dino_escape_margin_end = args.dino_margin_end
+        # CLIP 重定向目标相似度（其余重定向参数保持默认）
+        cfg.clip_redirect_target_sim = args.clip_redirect_target_sim
 
         # IO 配置
         cfg.num_workers = args.num_workers
@@ -687,15 +627,13 @@ def main():
             if os.path.exists(checkpoint_path):
                 # 加载 checkpoint 到对应设备
                 checkpoint = torch.load(checkpoint_path, map_location=torch.device('cuda' if torch.cuda.is_available() else 'cpu'))
-                # 恢复编码器（跳过与新结构不匹配的隐私支路权重）、解码器、隐写分析器权重
+                # 恢复编码器（跳过与新结构不匹配的隐私支路权重）、解码器权重
                 load_encoder_state_compatible(trainer.encoder, checkpoint['encoder_state_dict'])
                 trainer.decoder.load_state_dict(checkpoint['decoder_state_dict'])
-                trainer.steganalyzer.load_state_dict(checkpoint['steganalyzer_state_dict'])
                 # 恢复优化器状态；新增 prv_trunk 参数会使旧 checkpoint 的参数组
                 # 尺寸不匹配（ValueError），此时使用全新 Adam 状态（Adam 预热很快，可接受）
                 try:
                     trainer.optimizer_encoder_decoder.load_state_dict(checkpoint['optimizer_encoder_decoder'])
-                    trainer.optimizer_steganalyzer.load_state_dict(checkpoint['optimizer_steganalyzer'])
                 except ValueError:
                     print('[Checkpoint] 优化器状态与新结构不匹配（新增 prv_trunk 参数），改用全新 Adam 状态')
                 # 恢复 CLIP memory bank（若存在）
@@ -755,14 +693,12 @@ def main():
         if os.path.exists(checkpoint_path):
             # 加载 checkpoint 到对应设备
             checkpoint = torch.load(checkpoint_path, map_location=torch.device('cuda' if torch.cuda.is_available() else 'cpu'))
-            # 恢复编码器（跳过与新结构不匹配的隐私支路权重）、解码器、隐写分析器权重
+            # 只恢复编码器、解码器；旧 checkpoint 多余的判别器字段不读取。
             load_encoder_state_compatible(trainer.encoder, checkpoint['encoder_state_dict'])
             trainer.decoder.load_state_dict(checkpoint['decoder_state_dict'])
-            trainer.steganalyzer.load_state_dict(checkpoint['steganalyzer_state_dict'])
             # 恢复优化器状态；结构变更导致参数组尺寸不匹配时改用全新 Adam 状态
             try:
                 trainer.optimizer_encoder_decoder.load_state_dict(checkpoint['optimizer_encoder_decoder'])
-                trainer.optimizer_steganalyzer.load_state_dict(checkpoint['optimizer_steganalyzer'])
             except ValueError:
                 print('[Checkpoint] 优化器状态与新结构不匹配（新增 prv_trunk 参数），改用全新 Adam 状态')
             # 恢复 CLIP memory bank（若存在）

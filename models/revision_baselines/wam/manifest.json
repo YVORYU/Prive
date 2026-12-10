@@ -1,0 +1,320 @@
+{
+  "checkpoint_path": "weights-download-wlfi7j5w/wam_coco.pth",
+  "config_path": "source/checkpoints/params.json",
+  "files": [
+    {
+      "path": "source-download-hi16zasr/source.zip",
+      "role": "asset",
+      "sha256": "7baaa18c6774d1397207b262cd077f588150e846fada9c7c7b5ce7d0239ef0b6"
+    },
+    {
+      "path": "source/.github/CODE_OF_CONDUCT.md",
+      "role": "source",
+      "sha256": "b161b3e2ec4712ebf69efc38ef796d2c701a323aac51cf11759d38e9c56c39bd"
+    },
+    {
+      "path": "source/.github/CONTRIBUTING.md",
+      "role": "source",
+      "sha256": "13a19fc4ccd1230c8d4e201d6bceaa170c4abb19d11e4f095a0111fae49c901e"
+    },
+    {
+      "path": "source/.gitignore",
+      "role": "source",
+      "sha256": "88bab1d157e783eb22deb94a1565112c58aa71564742ea79289468b5df841ad5"
+    },
+    {
+      "path": "source/LICENSE",
+      "role": "license",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "path": "source/LICENSE-COCO",
+      "role": "license",
+      "sha256": "bc8f60ee50544b2dd70b4bc90e22de503aa23b317d284046a479811f2e06f396"
+    },
+    {
+      "path": "source/README.md",
+      "role": "license",
+      "sha256": "83956b2b71c89c07fdaa6ca43cdd92b65edd8a8437901cdc6647517c2cd4e677"
+    },
+    {
+      "path": "source/assets/images/alpaca.jpg",
+      "role": "source",
+      "sha256": "4b784815e5f4ec1f6c124cba24cc5a4c93255d5c913438ff7c9ed450b478a805"
+    },
+    {
+      "path": "source/assets/images/ducks.jpg",
+      "role": "source",
+      "sha256": "469889308689c3abf6f9a19f9ca9584d92265d64dc8f5d8ec5af9dd99b1b9f08"
+    },
+    {
+      "path": "source/assets/images/gauguin_256.jpg",
+      "role": "source",
+      "sha256": "399bcab73183028c64968056ff10feba1a82ad1eaa7e25117569fb3c44268359"
+    },
+    {
+      "path": "source/assets/images/seabackground.jpg",
+      "role": "source",
+      "sha256": "739a1cc0a5225552a4d254b8fd619ec6594e6023a28c3dc1e4edb82612f58f53"
+    },
+    {
+      "path": "source/assets/images/trex_bike.jpg",
+      "role": "source",
+      "sha256": "89f188aef324ce05309565390cbecfb74396617a097a2fd9df6bded09965a25b"
+    },
+    {
+      "path": "source/assets/masks/ducks_1.jpg",
+      "role": "source",
+      "sha256": "c9b860855b0b9a237d132680b2f009f47675b967503aa1d96b08a6725ba4d5d4"
+    },
+    {
+      "path": "source/assets/masks/ducks_2.jpg",
+      "role": "source",
+      "sha256": "9c3003d40a37d5f3b2c1758741bb121dfbae0f017eb07610c752cae88fd9a860"
+    },
+    {
+      "path": "source/assets/splash_wam.jpg",
+      "role": "source",
+      "sha256": "cb57af3c432a8efaacb3b76dabf58f44a5b3179e2a67f60e5e7f585ebf6b112f"
+    },
+    {
+      "path": "source/checkpoints/params.json",
+      "role": "source",
+      "sha256": "d133a504d126b56b3e980add9fc014d718e3635a0f5740d8d6dc3190007fb476"
+    },
+    {
+      "path": "source/configs/all_augs.yaml",
+      "role": "source",
+      "sha256": "ed40f82dfc1cc41f3dcf19459a4c669807376784cd7713756972079aeb89cb9a"
+    },
+    {
+      "path": "source/configs/all_augs_multi_wm.yaml",
+      "role": "source",
+      "sha256": "16fad43c39cda6b6bc604aeac27f39605208d4a560b5fad437e95e2da4e99aa8"
+    },
+    {
+      "path": "source/configs/attenuation.yaml",
+      "role": "source",
+      "sha256": "53b58c00f2c8177deb556905fc31d24fba4a078e8072923dfa939e3c2081c4e5"
+    },
+    {
+      "path": "source/configs/embedder.yaml",
+      "role": "source",
+      "sha256": "447b96cfae182878483c4bf3e80b45f80e5f6a762bbe39ae9e4433a65cac3709"
+    },
+    {
+      "path": "source/configs/extractor.yaml",
+      "role": "source",
+      "sha256": "1fca6b4c7f6ff53cb44e7b459b02161c1f032ecd824d4e98267817f696db61ed"
+    },
+    {
+      "path": "source/notebooks/colab.ipynb",
+      "role": "source",
+      "sha256": "cc9e19a29203ed040a0d4d522193e552592697fe4752ede2fb1e3819a9976b09"
+    },
+    {
+      "path": "source/notebooks/inference.ipynb",
+      "role": "source",
+      "sha256": "4d1fd928f96e36a215234c9cc6e274da1ca7cdfb2ddac625d9686a3e5a7ee0ca"
+    },
+    {
+      "path": "source/notebooks/inference_utils.py",
+      "role": "source",
+      "sha256": "634166bd6b21acf3683da9a5cd7d7e0624f0497c47593e1d7e76f15369d2183b"
+    },
+    {
+      "path": "source/requirements.txt",
+      "role": "source",
+      "sha256": "78a7f428d40f1a3f84bca714b5981243b0f2479d44253ae1d9d37a0ff3c2d0b9"
+    },
+    {
+      "path": "source/train.py",
+      "role": "source",
+      "sha256": "503fa61f73bdc0114c87d898ccdc97a830d60471b31dd13ad84a5c7dc8b21931"
+    },
+    {
+      "path": "source/watermark_anything/augmentation/__init__.py",
+      "role": "source",
+      "sha256": "24aa69545681d799706619fe4135d2c110c1a19d92988209f95b47fd2b465689"
+    },
+    {
+      "path": "source/watermark_anything/augmentation/augmenter.py",
+      "role": "source",
+      "sha256": "9e3c2075b27226f44668601dd34945aac25505c5ab26a65f24e468e5bef97979"
+    },
+    {
+      "path": "source/watermark_anything/augmentation/geometric.py",
+      "role": "source",
+      "sha256": "c1213e5cfd035a6b5fc924c2b4700ca422b911cf760bb2e0138ff1d607d182cd"
+    },
+    {
+      "path": "source/watermark_anything/augmentation/masks.py",
+      "role": "source",
+      "sha256": "41f2a87c7654756297a9ff2e15a551f391b5bd288fa14e56bf4ef3dcf3f37129"
+    },
+    {
+      "path": "source/watermark_anything/augmentation/valuemetric.py",
+      "role": "source",
+      "sha256": "bdf4e9f2826157b46b2da70ae7321c7e64c40cb963f947fc4212f7c60e47b860"
+    },
+    {
+      "path": "source/watermark_anything/data/__init__.py",
+      "role": "source",
+      "sha256": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa"
+    },
+    {
+      "path": "source/watermark_anything/data/loader.py",
+      "role": "source",
+      "sha256": "ec72d8a37c806a2187c4512a5ed68c6e3c2e437265787150dce42113dd3f7ac1"
+    },
+    {
+      "path": "source/watermark_anything/data/metrics.py",
+      "role": "source",
+      "sha256": "245a7f3f4069c5121da44b4b718571855cd96bb14cfa97eadb08594df4b77933"
+    },
+    {
+      "path": "source/watermark_anything/data/transforms.py",
+      "role": "source",
+      "sha256": "45f0e56f4e8febb6657a08001b740bcc4c2fa655812215eb4c929324fddafb21"
+    },
+    {
+      "path": "source/watermark_anything/losses/__init__.py",
+      "role": "source",
+      "sha256": "24aa69545681d799706619fe4135d2c110c1a19d92988209f95b47fd2b465689"
+    },
+    {
+      "path": "source/watermark_anything/losses/detperceptual.py",
+      "role": "source",
+      "sha256": "33078978efdcc4570ce4deb5caef36d80e83378b995f2ba55c2c2baf60faf768"
+    },
+    {
+      "path": "source/watermark_anything/losses/perceptual.py",
+      "role": "source",
+      "sha256": "c53001d1ccb3a892f569e54125e5fd5e785f3cdf0660a27664915b2771633593"
+    },
+    {
+      "path": "source/watermark_anything/losses/ssim.py",
+      "role": "source",
+      "sha256": "9c00d723f43a2c41250bfbd6ecec17b9818eace1b7c3bc224e77ee7ec28fe064"
+    },
+    {
+      "path": "source/watermark_anything/losses/yuvloss.py",
+      "role": "source",
+      "sha256": "0022dd0ecccea2d4c37fca1b70b2017930c8e406f31f6058ec22a6c710b706d9"
+    },
+    {
+      "path": "source/watermark_anything/models/__init__.py",
+      "role": "source",
+      "sha256": "456b6fb62cf5cc2b3b9cd89234999f5b451d94dc35c8b22a49bfdf27a73e11b0"
+    },
+    {
+      "path": "source/watermark_anything/models/embedder.py",
+      "role": "source",
+      "sha256": "d3da6577b58a57f1ec342e46a19860d8cf7125e42b3ddd84c54d3128ff9a5145"
+    },
+    {
+      "path": "source/watermark_anything/models/extractor.py",
+      "role": "source",
+      "sha256": "2977e20f0c236a903c885a5417dedae5d9e804b31f4ae81e3da6505eb7db0692"
+    },
+    {
+      "path": "source/watermark_anything/models/wam.py",
+      "role": "source",
+      "sha256": "8ce5b1f40bb79914d24ee0e466f88d8ae91237db44884933e92baf317c4761b9"
+    },
+    {
+      "path": "source/watermark_anything/modules/__init__.py",
+      "role": "source",
+      "sha256": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa"
+    },
+    {
+      "path": "source/watermark_anything/modules/common.py",
+      "role": "source",
+      "sha256": "7ee220add159638e068ff4f9fe9fe68862c373ccc2c1aed647b1a68a41e47764"
+    },
+    {
+      "path": "source/watermark_anything/modules/discriminator.py",
+      "role": "source",
+      "sha256": "3b648e1a0ab72ab30d8a58faf5c44973818bbb7917c99374372f4139ac378ccc"
+    },
+    {
+      "path": "source/watermark_anything/modules/jnd.py",
+      "role": "source",
+      "sha256": "6e7ebbcd589e84107e03d14cfe2fcfc063e0d3c83e4b95d9492eb4683e61cea6"
+    },
+    {
+      "path": "source/watermark_anything/modules/msg_processor.py",
+      "role": "source",
+      "sha256": "21151d28adf4c6c9fe1999176ea950ee92510e5300a74b03e012b96b0a4cca9a"
+    },
+    {
+      "path": "source/watermark_anything/modules/pixel_decoder.py",
+      "role": "source",
+      "sha256": "2f26e6b6453dafa736f5afb434598da2928044facc2c8d564fc0815cd572c42c"
+    },
+    {
+      "path": "source/watermark_anything/modules/vae.py",
+      "role": "source",
+      "sha256": "ed0aa4322e9289c1d399b98ee269bba8405f7b8e1370c511d6302f796a31c8e8"
+    },
+    {
+      "path": "source/watermark_anything/modules/vit.py",
+      "role": "source",
+      "sha256": "398e82e117cd4a6e09fc4fd0eb2fb4289276768fa2176547adac5f875bb6033f"
+    },
+    {
+      "path": "source/watermark_anything/utils/__init__.py",
+      "role": "source",
+      "sha256": "dac1ccf022eb2f1e49560bc2488409e11fcc488e6a17d558a161a74e97236c67"
+    },
+    {
+      "path": "source/watermark_anything/utils/dist.py",
+      "role": "source",
+      "sha256": "a3da9d9aff153f91d4aac5d75b20ba24b5b61cf62f5c6196a33d177c295818b8"
+    },
+    {
+      "path": "source/watermark_anything/utils/image.py",
+      "role": "source",
+      "sha256": "8889c48956633e6587dae72327ac2296b726d7d691b3b27d1673e5b9536555d9"
+    },
+    {
+      "path": "source/watermark_anything/utils/logger.py",
+      "role": "source",
+      "sha256": "6859ab2abedfe905db1d9aa7f4d1b22b9457c95d485d2cb9a222faee019ce41f"
+    },
+    {
+      "path": "source/watermark_anything/utils/optim.py",
+      "role": "source",
+      "sha256": "055bea92ed603130424dc626d9a0c7e2a4bbe5d7348318092cd0cc58f4075f34"
+    },
+    {
+      "path": "weights-download-wlfi7j5w/wam_coco.pth",
+      "role": "asset",
+      "sha256": "e8d65bd1278e63aac7aa587d63ccbfdc64f083e31bc936132aeb49e9438c5f5e"
+    }
+  ],
+  "licensing": {
+    "notice": "Preserve and review upstream code/model licenses before use or redistribution.",
+    "restrictions": "WAM COCO variant weights: CC BY-NC; source code has its own preserved official license notices."
+  },
+  "method": "wam",
+  "provenance": {
+    "checkpoint": {
+      "digest_authentication": "local SHA256 only; no official publisher digest supplied",
+      "sha256": "e8d65bd1278e63aac7aa587d63ccbfdc64f083e31bc936132aeb49e9438c5f5e",
+      "size_bytes": 377826950,
+      "url": "https://dl.fbaipublicfiles.com/watermark_anything/wam_coco.pth"
+    },
+    "source": {
+      "archive_path": "source-download-hi16zasr/source.zip",
+      "digest_authentication": "local SHA256 only; no official publisher digest supplied",
+      "sha256": "7baaa18c6774d1397207b262cd077f588150e846fada9c7c7b5ce7d0239ef0b6",
+      "size_bytes": 10876097,
+      "url": "https://codeload.github.com/facebookresearch/watermark-anything/zip/2c08af04d037d5667c02f6ddebbda9ff04581c3e"
+    }
+  },
+  "schema_version": 1,
+  "source_commit": "2c08af04d037d5667c02f6ddebbda9ff04581c3e",
+  "source_dir": "source",
+  "variant": "coco"
+}
